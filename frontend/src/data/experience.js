@@ -1,7 +1,7 @@
 /**
  * `start` / `end` are "MM/YYYY" (or "Present") and drive both the displayed period and timeline spacing.
  * `type` ("intern" | "lab" | "club") breaks ties when roles end at the same time (intern first).
- * Optional `achievements` ({ title, result, date, image }) show as cards under the bullets; `image` opens in a preview.
+ * Optional `achievements` ({ title, result, date, image }) show as cards under the bullets; `image` (unique) opens in a preview.
  * Order here doesn't matter: lib/roles.js sorts by most recent end date.
  */
 export const ROLES = [
@@ -20,25 +20,39 @@ export const ROLES = [
     ],
   },
   {
-    company: "CSAIL Lab",
+    company: "Connected Social Artificial Intelligence Lab (CSAIL)",
     title: "Research Assistant",
     type: "lab",
     start: "03/2026",
     end: "Present",
     location: "Tampa, FL",
     logo: "/CSAIL.png",
-    bullets: [],
+    bullets: [
+      "Built a video processing platform on Google Cloud with self-hosted S3-compatible storage, streaming footage from Box and exporting versioned ML datasets, cutting dataset preparation time by 90%.",
+      "Architected a PostgreSQL job queue that dispatches clipping work to stateless gRPC workers on Spot VMs, sustaining 41× real-time processing and saving an estimated $2,200 per worker VM annually.",
+      "Developed a custom Kubernetes operator that provisions a self-healing, isolated Label Studio stack per tenant, scaling instances to zero during idle periods to fit an estimated 10× more tenants per node.",
+    ],
   },
   {
     company: "Society of Competitive Programmers (SCP)",
-    title: "Tech Lead",
+    title: "Vice President",
     type: "club",
     start: "12/2025",
-    end: "Present",
+    end: "12/2026",
     location: "Tampa, FL",
     logo: "/scp.jpg",
-    bullets: [],
+    bullets: [
+      "Built a multithreaded C++ inference pipeline for live hand-sign recognition, running person detection concurrently with frame-to-frame hand tracking to cut p99 latency by 75% in multi-person scenes.",
+      "Rewrote MediaPipe's landmark extractor in C++ on ONNX Runtime with batched model calls and parallel video processing, speeding extraction up 2.2× and tracking up to 20% more hands when both hands touch.",
+      "Trained a PyTorch neural network on 78,000+ labeled frames with class-weighted loss, cross-validation, and negative poses to reduce false triggers, reaching 98.7% test accuracy at 0.1 ms per frame.",
+    ],
     achievements: [
+      {
+        title: "ICPC Southeast USA Regional",
+        result: "24th place",
+        date: "Nov 2026",
+        image: "/icpc-2026-southeast-regional.png",
+      },
       {
         title: "ICPC Southeast USA Regional",
         result: "35th place",

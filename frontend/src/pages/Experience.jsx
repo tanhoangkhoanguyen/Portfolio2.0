@@ -67,7 +67,7 @@ function Achievements({ items, delay, onOpen }) {
       <h3 className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">Achievements</h3>
       <ul className="grid gap-3 @2xl:grid-cols-2">
         {items.map((item, i) => (
-          <li key={item.title} className="detail-item" style={{ animationDelay: `${delay + i * 70}ms` }}>
+          <li key={item.image} className="detail-item" style={{ animationDelay: `${delay + i * 70}ms` }}>
             <button
               type="button"
               onClick={() => onOpen(item)}
