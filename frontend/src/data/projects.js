@@ -4,7 +4,7 @@ export const PROJECTS = [
   {
     title: "CostPilot",
     description: "A budget firewall for LLM APIs that stops overspend before it happens. Every call clears a 12ms p99 budget check, while a pgvector semantic cache and cheaper-model routing cut inference spend 92%.",
-    tags: ["Java 21", "Spring Boot", "Kafka", "PostgreSQL", "Redis", "pgvector"],
+    tags: ["Java", "Spring Boot", "Kafka", "PostgreSQL", "Redis", "pgvector"],
     link: "https://github.com/khangpt2k6/CostPilot",
   },
   {
@@ -17,7 +17,7 @@ export const PROJECTS = [
   {
     title: "VidStream",
     description: "Turns hours of research footage in Box into labeled, versioned ML datasets. Crash-proof workers clip video at 41× real time, and each dataset gets its own Label Studio that sleeps when idle.",
-    tags: ["Java 25", "GCP", "Kubernetes", "Terraform", "PostgreSQL", "Spring Boot", "gRPC", "ffmpeg"],
+    tags: ["Java", "GCP", "Kubernetes", "Terraform", "PostgreSQL", "Spring Boot", "gRPC", "ffmpeg"],
     link: `${GITHUB}/VidStream`,
   },
   {
@@ -48,8 +48,6 @@ export const PROJECTS = [
 
 /** Skill group (a skills.js title) for project tags not listed in skills.js; unmapped tags sort last. */
 export const TAG_GROUPS = {
-  "Java 21": "Languages",
-  "Java 25": "Languages",
   CrewAI: "Frameworks",
   Milvus: "Databases & Messaging",
   Weaviate: "Databases & Messaging",
