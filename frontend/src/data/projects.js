@@ -3,42 +3,56 @@ const GITHUB = "https://github.com/tanhoangkhoanguyen"
 export const PROJECTS = [
   {
     title: "CostPilot",
-    description: "Built an LLM spending platform with a Spring Boot API gateway and interactive WebAssembly dashboard, enabling live token usage tracking, budget adjustments, and model access control.",
-    tags: ["Java 21", "Spring Boot", "Kafka", "PostgreSQL", "Redis"],
+    description: "A budget firewall for LLM APIs that stops overspend before it happens. Every call clears a 12ms p99 budget check, while a pgvector semantic cache and cheaper-model routing cut inference spend 92%.",
+    tags: ["Java", "Spring Boot", "Kafka", "PostgreSQL", "Redis", "pgvector"],
     link: "https://github.com/khangpt2k6/CostPilot",
   },
   {
+    title: "Slipstream",
+    description: "Mirrors every Postgres write into ClickHouse in real time without touching production: 2.3M+ change events streamed with zero lost or duplicated rows and 56% lower replication latency.",
+    tags: ["Go", "Debezium", "Kafka", "ClickHouse", "PostgreSQL"],
+    // CDC version; main is being rebuilt as a search engine
+    link: "https://github.com/khangpt2k6/Slipstream_CDC/tree/v1-cdc",
+  },
+  {
+    title: "VidStream",
+    description: "Turns hours of research footage in Box into labeled, versioned ML datasets. Crash-proof workers clip video at 41× real time, and each dataset gets its own Label Studio that sleeps when idle.",
+    tags: ["Java", "GCP", "Kubernetes", "Terraform", "PostgreSQL", "Spring Boot", "gRPC", "ffmpeg"],
+    link: `${GITHUB}/VidStream`,
+  },
+  {
+    title: "SignStream",
+    description: "Cast Jujutsu Kaisen domain expansions with your hands. A multithreaded C++ pipeline goes from webcam frame to screen in 30.5ms p99, with training and serving sharing one preprocessing spec.",
+    tags: ["C++", "Python", "ONNX Runtime", "PyTorch"],
+    link: `${GITHUB}/SignStream`,
+  },
+  {
     title: "LLMGuard",
-    description: "Developed an LLM reliability gateway with admission control and retries that translates OpenAI-format requests into each provider's native API, sustaining 65 successful requests/s under 8× overload.",
+    description: "One OpenAI-compatible endpoint in front of any LLM provider. Admission control, rate limits, retries and circuit breakers keep 65 requests/s succeeding under 8× overload.",
     tags: ["Go", "Redis", "nginx", "OpenTelemetry", "ClickHouse", "Docker"],
     link: `${GITHUB}/LLMGuard`,
   },
   {
     title: "DocuMedAI",
-    description: "Led a 3-person team building an LLM orchestrator that decomposes each request into subtasks and runs them concurrently across nested worker pools, cutting orchestration latency by 47%.",
+    description: "Ask your medical documents questions in plain language and get grounded answers. A multi-agent orchestrator runs subtasks in parallel across nested worker pools, cutting orchestration latency 47%.",
     tags: ["Python", "LangGraph", "CrewAI", "Qdrant", "MongoDB", "Docker"],
     link: `${GITHUB}/DocuMedAI`,
   },
   {
     title: "VectorBench",
-    description: "A reproducible closed-loop benchmarking framework for five vector databases, measuring search accuracy, latency, and performance under load with a RAG pipeline using query expansion and reranking.",
+    description: "Which vector database should you self-host? Pits Qdrant, Milvus, Weaviate, Vespa and ChromaDB head-to-head, comparing latency only at equal recall so no engine wins by searching less.",
     tags: ["Python", "Qdrant", "Milvus", "Weaviate", "Vespa", "ChromaDB", "Docker"],
     link: `${GITHUB}/VectorBench`,
   },
 ]
 
-/**
- * Skill group for project tags that aren't listed in skills.js, so tags can be ordered
- * Languages → Frameworks → Databases & Messaging → Cloud & Tools.
- */
+/** Skill group (a skills.js title) for project tags not listed in skills.js; unmapped tags sort last. */
 export const TAG_GROUPS = {
-  "Java 21": "Languages",
-  LangGraph: "Frameworks",
   CrewAI: "Frameworks",
   Milvus: "Databases & Messaging",
   Weaviate: "Databases & Messaging",
   Vespa: "Databases & Messaging",
   ChromaDB: "Databases & Messaging",
-  nginx: "Cloud & Tools",
-  OpenTelemetry: "Cloud & Tools",
+  nginx: "Cloud & DevOps",
+  OpenTelemetry: "Cloud & DevOps",
 }

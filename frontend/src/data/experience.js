@@ -1,12 +1,12 @@
 /**
  * `start` / `end` are "MM/YYYY" (or "Present") and drive both the displayed period and timeline spacing.
  * `type` ("intern" | "lab" | "club") breaks ties when roles end at the same time (intern first).
- * Optional `achievements` ({ title, result, date, image }) show as cards under the bullets; `image` opens in a preview.
+ * Optional `achievements` ({ title, result, date, image }) show as cards under the bullets; `image` (unique) opens in a preview.
  * Order here doesn't matter: lib/roles.js sorts by most recent end date.
  */
 export const ROLES = [
   {
-    company: "TruState",
+    company: "Trustate",
     title: "Software Engineer Intern",
     type: "intern",
     start: "05/2026",
@@ -14,31 +14,45 @@ export const ROLES = [
     location: "Tampa, FL",
     logo: "/trustate.jpg",
     bullets: [
-      "Secured Collabora document access across browser, service, and callback paths with short-lived, file-scoped JWTs to block unauthorized access, reducing database work by 99.7%.",
-      "Implemented Redis Pub/Sub fan-out across a multi-worker FastAPI WebSocket backend, serving 1,000 concurrent connections, tagging messages by source worker to prevent echo.",
-      "Eliminated head-of-line blocking on a single-worker backend by converting model and datastore calls to async I/O, dropping p95 request latency from 7.9s to 66ms.",
+      "Engineered the cloud infrastructure for a legal document-drafting platform on AWS ECS Fargate with Terraform, serving 100+ requests per second per instance with CPU autoscaling and rolling deploys with zero dropped AI requests.",
+      "Designed a durable job queue on Redis Streams with worker leases, automatic retries, and a dead-letter queue, handing in-flight jobs back on shutdown to achieve 99.5% save success rate across deploys and crashes.",
+      "Integrated OpenTelemetry tracing and logging with Grafana Cloud, alerting Slack on failed-request bursts and failed external health checks to cut outage detection from hours to under 3 minutes.",
     ],
   },
   {
-    company: "CSAIL Lab",
+    company: "Connected Social Artificial Intelligence Lab (CSAIL)",
     title: "Research Assistant",
     type: "lab",
     start: "03/2026",
     end: "Present",
     location: "Tampa, FL",
     logo: "/CSAIL.png",
-    bullets: [],
+    bullets: [
+      "Built a video processing platform on Google Cloud with self-hosted S3-compatible storage, streaming footage from Box and exporting versioned ML datasets, cutting dataset preparation time by 90%.",
+      "Architected a PostgreSQL job queue that dispatches clipping work to stateless gRPC workers on Spot VMs, sustaining 41× real-time processing and saving an estimated $2,200 per worker VM annually.",
+      "Developed a custom Kubernetes operator that provisions a self-healing, isolated Label Studio stack per tenant, scaling instances to zero during idle periods to fit an estimated 10× more tenants per node.",
+    ],
   },
   {
     company: "Society of Competitive Programmers (SCP)",
-    title: "Tech Lead",
+    title: "Vice President",
     type: "club",
     start: "12/2025",
-    end: "Present",
+    end: "12/2026",
     location: "Tampa, FL",
     logo: "/scp.jpg",
-    bullets: [],
+    bullets: [
+      "Built a multithreaded C++ inference pipeline for live hand-sign recognition, running person detection concurrently with frame-to-frame hand tracking to cut p99 latency by 75% in multi-person scenes.",
+      "Rewrote MediaPipe's landmark extractor in C++ on ONNX Runtime with batched model calls and parallel video processing, speeding extraction up 2.2× and tracking up to 20% more hands when both hands touch.",
+      "Trained a PyTorch neural network on 78,000+ labeled frames with class-weighted loss, cross-validation, and negative poses to reduce false triggers, reaching 98.7% test accuracy at 0.1 ms per frame.",
+    ],
     achievements: [
+      {
+        title: "ICPC Southeast USA Regional",
+        result: "24th place",
+        date: "Nov 2026",
+        image: "/icpc-2026-southeast-regional.png",
+      },
       {
         title: "ICPC Southeast USA Regional",
         result: "35th place",
@@ -67,12 +81,11 @@ export const ROLES = [
     type: "intern",
     start: "05/2025",
     end: "08/2025",
-    location: "Danang, VN",
+    location: "Remote",
     logo: "/FPT.png",
     bullets: [
-      "Routed backend API traffic through a Next.js BFF, keeping JWTs unreadable to page scripts and backend service origins out of the client bundle via httpOnly cookies and server-only configuration.",
-      "Hardened the GitHub CI/CD pipeline to promote validated container images, verifying each candidate's health and version before auto-deploying to Railway.",
-      "Shipped multi-user live status updates across a 3,000-document list using firm-scoped Supabase Realtime subscriptions, refreshing only changed rows and canceling outdated overwrites.",
+      "Enhanced a LangGraph agent with per-user memory and nested worker pools, cutting response time by 48%.",
+      "Shipped a JWT-secured MCP server giving AI assistants safe access to internal tools at 150 requests per second.",
     ],
   },
 ]
