@@ -27,18 +27,14 @@ export const PROJECTS = [
   },
 ]
 
-/**
- * Skill group for project tags that aren't listed in skills.js, so tags can be ordered
- * Languages → Frameworks → Databases & Messaging → Cloud & Tools.
- */
+/** Skill group (a skills.js title) for project tags not listed in skills.js; unmapped tags sort last. */
 export const TAG_GROUPS = {
   "Java 21": "Languages",
-  LangGraph: "Frameworks",
   CrewAI: "Frameworks",
   Milvus: "Databases & Messaging",
   Weaviate: "Databases & Messaging",
   Vespa: "Databases & Messaging",
   ChromaDB: "Databases & Messaging",
-  nginx: "Cloud & Tools",
-  OpenTelemetry: "Cloud & Tools",
+  nginx: "Cloud & DevOps",
+  OpenTelemetry: "Cloud & DevOps",
 }
