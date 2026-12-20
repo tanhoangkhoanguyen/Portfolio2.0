@@ -6,7 +6,7 @@
  */
 export const ROLES = [
   {
-    company: "TruState",
+    company: "Trustate",
     title: "Software Engineer Intern",
     type: "intern",
     start: "05/2026",
@@ -14,9 +14,9 @@ export const ROLES = [
     location: "Tampa, FL",
     logo: "/trustate.jpg",
     bullets: [
-      "Secured Collabora document access across browser, service, and callback paths with short-lived, file-scoped JWTs to block unauthorized access, reducing database work by 99.7%.",
-      "Implemented Redis Pub/Sub fan-out across a multi-worker FastAPI WebSocket backend, serving 1,000 concurrent connections, tagging messages by source worker to prevent echo.",
-      "Eliminated head-of-line blocking on a single-worker backend by converting model and datastore calls to async I/O, dropping p95 request latency from 7.9s to 66ms.",
+      "Engineered the cloud infrastructure for a legal document-drafting platform on AWS ECS Fargate with Terraform, serving 100+ requests per second per instance with CPU autoscaling and rolling deploys with zero dropped AI requests.",
+      "Designed a durable job queue on Redis Streams with worker leases, automatic retries, and a dead-letter queue, handing in-flight jobs back on shutdown to achieve 99.5% save success rate across deploys and crashes.",
+      "Integrated OpenTelemetry tracing and logging with Grafana Cloud, alerting Slack on failed-request bursts and failed external health checks to cut outage detection from hours to under 3 minutes.",
     ],
   },
   {
@@ -67,12 +67,11 @@ export const ROLES = [
     type: "intern",
     start: "05/2025",
     end: "08/2025",
-    location: "Danang, VN",
+    location: "Remote",
     logo: "/FPT.png",
     bullets: [
-      "Routed backend API traffic through a Next.js BFF, keeping JWTs unreadable to page scripts and backend service origins out of the client bundle via httpOnly cookies and server-only configuration.",
-      "Hardened the GitHub CI/CD pipeline to promote validated container images, verifying each candidate's health and version before auto-deploying to Railway.",
-      "Shipped multi-user live status updates across a 3,000-document list using firm-scoped Supabase Realtime subscriptions, refreshing only changed rows and canceling outdated overwrites.",
+      "Enhanced a LangGraph agent with per-user memory and nested worker pools, cutting response time by 48%.",
+      "Shipped a JWT-secured MCP server giving AI assistants safe access to internal tools at 150 requests per second.",
     ],
   },
 ]
