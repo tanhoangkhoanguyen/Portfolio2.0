@@ -4,14 +4,14 @@ export const PROFILE = {
   fullName: "Cole Nguyen",
   firstName: "Cole",
   photo: "/profile.jpg",
-  jobTitles: ["Software Engineer", "Distributed Systems Software Engineer", "Full-Stack Engineer", "Backend Engineer", "AI Engineer"],
+  jobTitles: ["Software Engineer", "Distributed Systems Engineer", "Full-Stack Engineer", "Backend Engineer", "AI Engineer"],
   tagline: "I build distributed systems, full-stack products and AI tooling that stay fast and reliable under real load.",
   bio: "A passionate developer who sees coding as something magical - turning challenges into opportunities to learn, build, and grow.\nWhen not coding, probably watching K-dramas for the plot… though somehow they keep stealing more time than coding.",
   facts: [
     { label: "School", value: "University of South Florida" },
     { label: "Major", value: "Computer Science" },
     { label: "Minor", value: "Mathematics" },
-    { label: "Focus", value: "Backend, Infrastructure & AI Engineering" },
+    { label: "Focus", value: "Distributed Systems Engineer" },
   ],
   resumeUrl: `https://drive.google.com/file/d/${RESUME_ID}/view?usp=sharing`,
   /** Direct-download link for the same Drive file. */

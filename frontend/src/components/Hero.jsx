@@ -220,11 +220,11 @@ export function Hero({ ready }) {
         </p>
 
         <div className="rise mt-8 flex flex-wrap items-center gap-3" style={{ "--i": 4 }}>
-          <Button size="lg" variant="secondary" href={PROFILE.resumeDownloadUrl} download>
+          <Button size="lg" href={PROFILE.resumeDownloadUrl} download>
             <Icon name="download" className="btn-download h-[18px] w-[18px]" />
             Download résumé
           </Button>
-          <Button size="lg" variant="secondary" onClick={(e) => openApp("about", e.currentTarget)}>
+          <Button size="lg" onClick={(e) => openApp("about", e.currentTarget)}>
             About me
             <Icon name="chevronRight" className="btn-arrow h-4 w-4" />
           </Button>

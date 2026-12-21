@@ -53,7 +53,7 @@ export function About() {
           <Button href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer">
             View résumé
           </Button>
-          <Button variant="secondary" onClick={(e) => openApp("contact", e.currentTarget)}>
+          <Button onClick={(e) => openApp("contact", e.currentTarget)}>
             Get in touch
           </Button>
         </div>

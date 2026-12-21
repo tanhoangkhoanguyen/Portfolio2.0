@@ -46,7 +46,7 @@ function SentScreen({ note, onReset }) {
       </div>
       <h2 className="mt-7 text-[22px] font-semibold tracking-tight">Message sent</h2>
       <p className="mt-1.5 max-w-sm text-[13.5px] leading-relaxed text-slate-500 dark:text-slate-400">{note}</p>
-      <Button size="sm" variant="secondary" className="mt-6" onClick={onReset}>
+      <Button size="sm" className="mt-6" onClick={onReset}>
         New message
       </Button>
     </div>

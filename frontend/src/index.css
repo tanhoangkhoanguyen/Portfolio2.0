@@ -305,16 +305,6 @@ body {
 }
 
 /* ───────── Buttons ───────── */
-@property --spin {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@keyframes aurora-spin {
-  to { --spin: 360deg; }
-}
-
 .btn {
   position: relative;
   isolation: isolate;
@@ -344,45 +334,13 @@ body {
 }
 .btn:hover::after { opacity: 1; }
 
-/* Primary: glass pill like its siblings, set apart only by a thin, slowly turning aurora edge */
-.btn-aurora {
-  color: #0f172a;
-  background: rgb(255 255 255 / 0.55);
-  box-shadow: 0 1px 2px rgb(15 23 42 / 0.06);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), scale 0.2s ease, box-shadow 0.3s ease;
-}
-.dark .btn-aurora {
-  color: #fff;
-  background: rgb(255 255 255 / 0.06);
-  box-shadow: none;
-}
-.btn-aurora:hover { box-shadow: 0 6px 22px -8px rgb(139 92 246 / 0.45); }
-.btn-aurora::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  pointer-events: none;
-  background: conic-gradient(from var(--spin), #818cf8, #c084fc, #67e8f9, #f9a8d4, #818cf8);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.6;
-  animation: aurora-spin 9s linear infinite;
-  transition: opacity 0.3s ease;
-}
-.btn-aurora:hover::before { opacity: 1; }
-
 .btn:hover .btn-download { animation: nudge-down 0.9s ease-in-out infinite; }
 
 @keyframes nudge-down {
   50% { translate: 0 2.5px; }
 }
 
-/* Secondary: glass pill whose edge lights up where the cursor is */
+/* Button: glass pill whose edge lights up where the cursor is */
 .btn-ghost {
   color: #0f172a;
   background: rgb(255 255 255 / 0.5);
